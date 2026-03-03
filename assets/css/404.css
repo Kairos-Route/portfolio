@@ -9,7 +9,7 @@ body.page-404 {
     justify-content: center;
     text-align: center;
     padding: 24px;
-    background: var(--bg-deep);
+    background: var(--color-bg);
     position: relative;
 }
 
@@ -30,11 +30,11 @@ body.page-404 {
 }
 
 .error-code {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font);
     font-size: clamp(5rem, 15vw, 8rem);
     font-weight: 700;
     letter-spacing: -0.04em;
-    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dim) 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, rgba(30, 214, 211, 0.5) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -46,11 +46,11 @@ body.page-404 {
     font-size: 1.4rem;
     font-weight: 600;
     margin-bottom: 12px;
-    color: var(--text-primary);
+    color: var(--color-white);
 }
 
 .error-container p {
-    color: var(--text-secondary);
+    color: var(--color-text-muted);
     font-size: 1rem;
     line-height: 1.7;
     margin-bottom: 36px;

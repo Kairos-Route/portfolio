@@ -55,18 +55,24 @@ document.addEventListener('DOMContentLoaded', function () {
     rootMargin: '0px 0px -50px 0px'
   };
 
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, revealOptions);
+  const revealTargets = document.querySelectorAll('.fade-in, .card, .product-card, .feature-list li');
 
-  document.querySelectorAll('.fade-in, .card, .product-card, .feature-list li').forEach(el => {
-    revealObserver.observe(el);
-  });
+  if (!('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, revealOptions);
+
+    revealTargets.forEach(el => {
+      revealObserver.observe(el);
+    });
+  }
 
   // 4. Card Spotlight Effect (Mouse Tracking)
   document.querySelectorAll('.card').forEach(card => {
